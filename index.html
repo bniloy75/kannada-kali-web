@@ -1,0 +1,1305 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Kannada Kali: Bridging Cultures Through Language</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --primary: #2c5530;
+            --secondary: #8b5a2b;
+            --accent: #d4a574;
+            --neutral: #f7f3f0;
+            --base-100: #fefcfb;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--base-100);
+            color: #2d3748;
+            line-height: 1.7;
+        }
+        
+        .serif {
+            font-family: 'Crimson Text', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .toc-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--neutral);
+            border-right: 1px solid #e2e8f0;
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+        
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            margin: 4rem 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+        
+        .quote-block {
+            border-left: 4px solid var(--primary);
+            background: var(--neutral);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+        }
+        
+        .citation {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            text-decoration: none;
+            margin-left: 0.25rem;
+            transition: all 0.2s ease;
+        }
+        
+        .citation:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+        
+        /* Mermaid diagram styling */
+        .mermaid-container {
+            display: flex;
+            justify-content: center;
+            min-height: 300px;
+            max-height: 800px;
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mermaid-container .mermaid {
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            cursor: grab;
+            transition: transform 0.3s ease;
+            transform-origin: center center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .mermaid-container .mermaid svg {
+            max-width: 100%;
+            height: 100%;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .mermaid-container .mermaid:active {
+            cursor: grabbing;
+        }
+
+        .mermaid-container.zoomed .mermaid {
+            height: 100%;
+            width: 100%;
+            cursor: grab;
+        }
+
+        .mermaid-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .mermaid-control-btn {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #374151;
+            font-size: 14px;
+            min-width: 36px;
+            height: 36px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mermaid-control-btn:hover {
+            background: #f8fafc;
+            border-color: #3b82f6;
+            color: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        .mermaid-control-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 1.5rem;
+            height: 60vh;
+        }
+        
+        .bento-main {
+            grid-row: 1 / 3;
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+        
+        .bento-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        @media (max-width: 1024px) {
+            .toc-fixed {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .toc-fixed.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .mermaid-control-btn:not(.reset-zoom) {
+                display: none;
+            }
+            .mermaid-controls {
+                top: auto;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+
+        /* Responsive adjustments for small screens */
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto auto;
+                height: auto;
+                gap: 1rem;
+            }
+            
+            .bento-main {
+                grid-row: 1;
+                min-height: 40vh;
+            }
+            
+            .hero-gradient h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-gradient p {
+                font-size: 1rem;
+            }
+            
+            .bento-card {
+                padding: 1rem;
+            }
+            
+            .bento-card h3 {
+                font-size: 1.25rem;
+            }
+            
+            .px-8 {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .py-12 {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+            
+            .feature-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+  </head>
+
+  <body>
+    <!-- Table of Contents -->
+    <nav class="toc-fixed">
+      <div class="mb-8">
+        <h3 class="serif text-lg font-semibold text-gray-800 mb-4">Contents</h3>
+        <div class="space-y-2">
+          <a href="#introduction" class="block text-sm text-gray-600 hover:text-primary transition-colors">Introduction</a>
+          <a href="#core-features" class="block text-sm text-gray-600 hover:text-primary transition-colors">Core App Features</a>
+          <div class="ml-3 space-y-1">
+            <a href="#converse" class="block text-xs text-gray-500 hover:text-primary transition-colors">Converse Module</a>
+            <a href="#read" class="block text-xs text-gray-500 hover:text-primary transition-colors">Read Module</a>
+          </div>
+          <a href="#targeted-content" class="block text-sm text-gray-600 hover:text-primary transition-colors">Content for Bengali Speakers</a>
+          <a href="#app-structure" class="block text-sm text-gray-600 hover:text-primary transition-colors">App Structure</a>
+          <a href="#interactive-tools" class="block text-sm text-gray-600 hover:text-primary transition-colors">Interactive Tools</a>
+          <a href="#content-sourcing" class="block text-sm text-gray-600 hover:text-primary transition-colors">Content Sourcing</a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-gray-200">
+        <p class="text-xs text-gray-500 mb-2">Key Statistics</p>
+        <div class="space-y-2">
+          <div class="text-xs">
+            <span class="font-medium text-primary">49</span>
+            <span class="text-gray-600"> Kannada letters</span>
+          </div>
+          <div class="text-xs">
+            <span class="font-medium text-primary">70+</span>
+            <span class="text-gray-600"> Essential phrases</span>
+          </div>
+          <div class="text-xs">
+            <span class="font-medium text-primary">10</span>
+            <span class="text-gray-600"> Day quick start</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="relative">
+        <div class="bento-grid p-8">
+          <!-- Main Hero Card -->
+          <div class="bento-main hero-gradient relative overflow-hidden">
+            <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+            <img src="https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/e9e35b73a4f199ebca218b7e8bceaaeb71047de6.jpg" alt="Silhouette of hands gesturing in cultural exchange" class="absolute inset-0 w-full h-full object-cover opacity-30" size="wallpaper" aspect="wide" style="photo" query="silhouette hands cultural exchange" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+            <div class="relative z-10 h-full flex flex-col justify-center px-8">
+              <h1 class="serif text-5xl font-bold text-white mb-4 leading-tight">
+                <em class="text-accent">Kannada Kali</em>
+                <br/>
+                Bridging Cultures
+                <br/>
+                Through Language
+              </h1>
+              <p class="text-xl text-gray-200 max-w-md">
+                A comprehensive learning app designed specifically for the Bengali community in Karnataka
+              </p>
+            </div>
+          </div>
+
+          <!-- Supporting Cards -->
+          <div class="bento-card">
+            <div class="text-center">
+              <i class="fas fa-comments text-3xl text-primary mb-3"></i>
+              <h3 class="serif text-lg font-semibold mb-2">Converse</h3>
+              <p class="text-sm text-gray-600">Master essential phrases for daily interactions with native audio</p>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="text-center">
+              <i class="fas fa-book-open text-3xl text-secondary mb-3"></i>
+              <h3 class="serif text-lg font-semibold mb-2">Read</h3>
+              <p class="text-sm text-gray-600">Learn Kannada script from basic alphabet to reading sentences</p>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="text-center">
+              <i class="fas fa-brain text-3xl text-accent mb-3"></i>
+              <h3 class="serif text-lg font-semibold mb-2">Interactive</h3>
+              <p class="text-sm text-gray-600">Flashcards, quizzes, and conversational practice drills</p>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="text-center">
+              <i class="fas fa-users text-3xl text-primary mb-3"></i>
+              <h3 class="serif text-lg font-semibold mb-2">Tailored</h3>
+              <p class="text-sm text-gray-600">Specifically designed for Bengali speakers with direct translations</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Introduction -->
+      <section id="introduction" class="px-8 py-12">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="serif text-3xl font-bold text-gradient mb-6">A Language Bridge for Cultural Integration</h2>
+
+          <div class="prose prose-lg max-w-none">
+            <p class="text-gray-700 mb-6">
+              The Kannada Kali app represents a pioneering approach to language learning, specifically designed to address the unique challenges faced by the Bengali community in Karnataka. This comprehensive application goes beyond traditional language learning methods by creating a culturally sensitive, pedagogically sound platform that facilitates both conversational fluency and literacy in Kannada.
+            </p>
+
+            <div class="quote-block">
+              <p class="mb-2">
+                &#34;Language is the road map of a culture. It tells you where its people come from and where they are going.&#34;
+              </p>
+              <cite class="text-sm text-gray-600">— Rita Mae Brown</cite>
+            </div>
+
+            <p class="text-gray-700 mb-6">
+              The app&#39;s dual-pronged approach focuses on two fundamental pillars: the &#34;Converse&#34; module for immediate practical communication needs, and the &#34;Read&#34; module for developing long-term literacy in the Kannada script. This strategic design ensures that users can quickly acquire the language skills necessary for daily interactions while building a foundation for deeper cultural integration.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Core Features -->
+      <section id="core-features" class="px-8 py-12">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif text-4xl font-bold text-gradient mb-12 text-center">Core App Features</h2>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-16">
+            <!-- Converse Module -->
+            <div id="converse" class="feature-card">
+              <div class="flex items-center mb-6">
+                <i class="fas fa-comments text-3xl text-primary mr-4"></i>
+                <h3 class="serif text-2xl font-semibold">Converse Module</h3>
+              </div>
+
+              <p class="text-gray-700 mb-6">
+                The &#34;Converse&#34; module is engineered to provide users with a practical, immediately applicable set of phrases and sentences for everyday interactions in Karnataka. This section prioritizes spoken language skills, enabling users to navigate common social and transactional scenarios with confidence.
+              </p>
+
+              <div class="space-y-4">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    <i class="fas fa-hand-paper text-primary mr-2"></i>
+                    Greetings and Basic Courtesy
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    Time-specific salutations, polite expressions, and essential social niceties
+                    <a href="https://preply.com/en/blog/basic-words-in-kannada-70-phrases/" class="citation" target="_blank">[17]</a>
+                  </p>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    <i class="fas fa-map-marked-alt text-primary mr-2"></i>
+                    Getting Around
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    Transportation vocabulary and direction phrases for confident navigation
+                  </p>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    <i class="fas fa-shopping-cart text-primary mr-2"></i>
+                    Shopping and Transactions
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    Essential vocabulary for market interactions and financial transactions
+                  </p>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    <i class="fas fa-users text-primary mr-2"></i>
+                    Social Interactions
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    Introduction phrases and conversation starters for building relationships
+                    <a href="https://translateking.com/translate/kannada-to-bangla-translation" class="citation" target="_blank">[21]</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Read Module -->
+            <div id="read" class="feature-card">
+              <div class="flex items-center mb-6">
+                <i class="fas fa-book-open text-3xl text-secondary mr-4"></i>
+                <h3 class="serif text-2xl font-semibold">Read Module</h3>
+              </div>
+
+              <p class="text-gray-700 mb-6">
+                The &#34;Read&#34; module is dedicated to building literacy in the Kannada script, known as Varnamale. This feature aims to demystify the written language, starting from the basic alphabet and progressing to the reading of simple words and sentences.
+              </p>
+
+              <div class="space-y-4">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    <i class="fas fa-font text-secondary mr-2"></i>
+                    Kannada Varnamale
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    Comprehensive introduction to 49 letters including vowels and consonants
+                    <a href="https://bhasha.io/blog/how-to-learn-kannada-easily-for-beginners" class="citation" target="_blank">[54]</a>
+                  </p>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    <i class="fas fa-spell-check text-secondary mr-2"></i>
+                    Simple Words
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    Interactive exercises for reading high-frequency vocabulary
+                    <a href="https://www.yashaswikannadavaani.com/post/read-the-words-level-1" class="citation" target="_blank">[31]</a>
+                  </p>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <h4 class="font-semibold text-gray-800 mb-2">
+                    <i class="fas fa-align-left text-secondary mr-2"></i>
+                    Short Sentences
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    Practical reading practice with simplified news and dialogues
+                    <a href="https://www.prajavani.net/" class="citation" target="_blank">[26]</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Learning Flow Diagram -->
+          <div class="bg-white rounded-lg p-8 border border-gray-200 shadow-lg">
+            <h3 class="serif text-xl font-semibold mb-6 text-center">Integrated Learning Approach</h3>
+            <div class="mermaid-container">
+              <div class="mermaid-controls">
+                <button class="mermaid-control-btn zoom-in" title="放大">
+                  <i class="fas fa-search-plus"></i>
+                </button>
+                <button class="mermaid-control-btn zoom-out" title="缩小">
+                  <i class="fas fa-search-minus"></i>
+                </button>
+                <button class="mermaid-control-btn reset-zoom" title="重置">
+                  <i class="fas fa-expand-arrows-alt"></i>
+                </button>
+                <button class="mermaid-control-btn fullscreen" title="全屏查看">
+                  <i class="fas fa-expand"></i>
+                </button>
+              </div>
+              <div class="mermaid" id="learning-flow-diagram">
+                graph TD
+                A[&#34;Bengali Speaker&#34;] --&gt; B[&#34;Kannada Kali App&#34;]
+                B --&gt; C[&#34;Converse Module&#34;]
+                B --&gt; D[&#34;Read Module&#34;]
+                C --&gt; E[&#34;Essential Phrases&#34;]
+                C --&gt; F[&#34;Native Audio&#34;]
+                C --&gt; G[&#34;Conversation Practice&#34;]
+                D --&gt; H[&#34;Varnamale Learning&#34;]
+                D --&gt; I[&#34;Word Recognition&#34;]
+                D --&gt; J[&#34;Sentence Reading&#34;]
+                E --&gt; K[&#34;Daily Interactions&#34;]
+                F --&gt; K
+                G --&gt; K
+                H --&gt; L[&#34;Kannada Literacy&#34;]
+                I --&gt; L
+                J --&gt; L
+                K --&gt; M[&#34;Cultural Integration&#34;]
+                L --&gt; M
+
+                style A fill:#f7f3f0,stroke:#8b5a2b,stroke-width:2px,color:#2d3748
+                style B fill:#2c5530,stroke:#2c5530,stroke-width:2px,color:#ffffff
+                style M fill:#d4a574,stroke:#8b5a2b,stroke-width:2px,color:#2d3748
+                style C fill:#fefcfb,stroke:#2c5530,stroke-width:2px,color:#2d3748
+                style D fill:#fefcfb,stroke:#8b5a2b,stroke-width:2px,color:#2d3748
+                style E fill:#ffffff,stroke:#2c5530,stroke-width:1px,color:#2d3748
+                style F fill:#ffffff,stroke:#2c5530,stroke-width:1px,color:#2d3748
+                style G fill:#ffffff,stroke:#2c5530,stroke-width:1px,color:#2d3748
+                style H fill:#ffffff,stroke:#8b5a2b,stroke-width:1px,color:#2d3748
+                style I fill:#ffffff,stroke:#8b5a2b,stroke-width:1px,color:#2d3748
+                style J fill:#ffffff,stroke:#8b5a2b,stroke-width:1px,color:#2d3748
+                style K fill:#ffffff,stroke:#2c5530,stroke-width:2px,color:#2d3748
+                style L fill:#ffffff,stroke:#8b5a2b,stroke-width:2px,color:#2d3748
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Targeted Content -->
+      <section id="targeted-content" class="px-8 py-12 bg-neutral">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif text-4xl font-bold text-gradient mb-12 text-center">Targeted Content for Bengali Speakers</h2>
+
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="feature-card">
+              <i class="fas fa-language text-3xl text-primary mb-4"></i>
+              <h3 class="serif text-xl font-semibold mb-4">Bengali Translations</h3>
+              <p class="text-gray-700">
+                All Kannada phrases include direct Bengali translations, eliminating the need for English as an intermediary language and creating a more intuitive learning experience.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <i class="fas fa-volume-up text-3xl text-secondary mb-4"></i>
+              <h3 class="serif text-xl font-semibold mb-4">Native Audio</h3>
+              <p class="text-gray-700">
+                High-quality audio recordings by native Kannada speakers ensure authentic pronunciation and natural rhythm, with slow-playback options for beginners.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <i class="fas fa-microphone text-3xl text-accent mb-4"></i>
+              <h3 class="serif text-xl font-semibold mb-4">Pronunciation Guide</h3>
+              <p class="text-gray-700">
+                Specialized pronunciation guides address specific challenges for Bengali speakers, with comparative phonetic analysis and practical tips.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-12 bg-white rounded-lg p-8 border border-gray-200">
+            <h3 class="serif text-2xl font-semibold mb-6">Sample Phrase Structure</h3>
+            <div class="grid md:grid-cols-4 gap-4">
+              <div class="text-center">
+                <h4 class="font-semibold text-gray-800 mb-2">Kannada Script</h4>
+                <p class="text-lg">ನಮಸ್ಕಾರ</p>
+              </div>
+              <div class="text-center">
+                <h4 class="font-semibold text-gray-800 mb-2">Transliteration</h4>
+                <p class="text-lg">Namaskāra</p>
+              </div>
+              <div class="text-center">
+                <h4 class="font-semibold text-gray-800 mb-2">Bengali Translation</h4>
+                <p class="text-lg">নমস্কার</p>
+              </div>
+              <div class="text-center">
+                <h4 class="font-semibold text-gray-800 mb-2">English Meaning</h4>
+                <p class="text-lg">Hello/Greetings</p>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 mt-4 text-center">
+              Each phrase includes audio pronunciation by native speakers
+              <a href="https://translateking.com/translate/kannada-to-bangla-translation" class="citation" target="_blank">[21]</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- App Structure -->
+      <section id="app-structure" class="px-8 py-12">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif text-4xl font-bold text-gradient mb-12 text-center">App Structure and Learning Path</h2>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="feature-card">
+              <h3 class="serif text-xl font-semibold mb-4">
+                <i class="fas fa-rocket text-primary mr-2"></i>
+                10-Day Quick Start Course
+              </h3>
+              <p class="text-gray-700 mb-4">
+                Modeled after successful language learning programs, this intensive course provides a structured introduction to essential Kannada in just 10 days.
+                <a href="https://play.google.com/store/apps/details?id=app.learnkannada.com.learnkannadakannadakali" class="citation" target="_blank">[3]</a>
+              </p>
+              <ul class="space-y-2 text-sm text-gray-600">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-primary mr-2"></i>
+                  Daily themed lessons
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-primary mr-2"></i>
+                  Interactive exercises
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-primary mr-2"></i>
+                  Progressive difficulty
+                </li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <h3 class="serif text-xl font-semibold mb-4">
+                <i class="fas fa-layer-group text-secondary mr-2"></i>
+                Topical Learning Modules
+              </h3>
+              <p class="text-gray-700 mb-4">
+                Specialized modules focus on specific contexts and situations, allowing users to develop targeted vocabulary for their particular needs.
+              </p>
+              <div class="grid grid-cols-2 gap-2 text-sm">
+                <div class="bg-gray-50 p-2 rounded">At the Market</div>
+                <div class="bg-gray-50 p-2 rounded">At the Bank</div>
+                <div class="bg-gray-50 p-2 rounded">At the Doctor</div>
+                <div class="bg-gray-50 p-2 rounded">At the Restaurant</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 feature-card">
+            <h3 class="serif text-xl font-semibold mb-4">
+              <i class="fas fa-chart-line text-accent mr-2"></i>
+              Self-Paced Learning with Progress Tracking
+            </h3>
+            <p class="text-gray-700 mb-4">
+              The app supports flexible learning with comprehensive progress tracking, allowing users to monitor their advancement and identify areas for improvement.
+            </p>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="text-center bg-gray-50 p-4 rounded-lg">
+                <i class="fas fa-trophy text-primary text-2xl mb-2"></i>
+                <h4 class="font-semibold">Achievements</h4>
+                <p class="text-sm text-gray-600">Milestone recognition</p>
+              </div>
+              <div class="text-center bg-gray-50 p-4 rounded-lg">
+                <i class="fas fa-tasks text-secondary text-2xl mb-2"></i>
+                <h4 class="font-semibold">Lesson Completion</h4>
+                <p class="text-sm text-gray-600">Track learning progress</p>
+              </div>
+              <div class="text-center bg-gray-50 p-4 rounded-lg">
+                <i class="fas fa-brain text-accent text-2xl mb-2"></i>
+                <h4 class="font-semibold">Knowledge Gaps</h4>
+                <p class="text-sm text-gray-600">Identify weak areas</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Interactive Tools -->
+      <section id="interactive-tools" class="px-8 py-12 bg-neutral">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif text-4xl font-bold text-gradient mb-12 text-center">Interactive Learning Tools</h2>
+
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="feature-card">
+              <div class="text-center mb-6">
+                <i class="fas fa-clone text-4xl text-primary mb-4"></i>
+                <h3 class="serif text-xl font-semibold">Flashcards</h3>
+              </div>
+              <p class="text-gray-700 mb-4">
+                Digital flashcards provide an engaging way to build vocabulary through spaced repetition and active recall techniques.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-600">
+                <li class="flex items-center">
+                  <i class="fas fa-angle-right text-primary mr-2"></i>
+                  Category-based organization
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-angle-right text-primary mr-2"></i>
+                  Audio pronunciation
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-angle-right text-primary mr-2"></i>
+                  Progress tracking
+                </li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="text-center mb-6">
+                <i class="fas fa-question-circle text-4xl text-secondary mb-4"></i>
+                <h3 class="serif text-xl font-semibold">Quizzes</h3>
+              </div>
+              <p class="text-gray-700 mb-4">
+                Interactive quizzes test knowledge retention and provide immediate feedback to reinforce learning.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-600">
+                <li class="flex items-center">
+                  <i class="fas fa-angle-right text-secondary mr-2"></i>
+                  Multiple question types
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-angle-right text-secondary mr-2"></i>
+                  Adaptive difficulty
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-angle-right text-secondary mr-2"></i>
+                  Performance analytics
+                </li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="text-center mb-6">
+                <i class="fas fa-comments text-4xl text-accent mb-4"></i>
+                <h3 class="serif text-xl font-semibold">Conversation Drills</h3>
+              </div>
+              <p class="text-gray-700 mb-4">
+                Practice dialogues simulate real-life conversations, building confidence and fluency in practical contexts.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-600">
+                <li class="flex items-center">
+                  <i class="fas fa-angle-right text-accent mr-2"></i>
+                  Role-playing scenarios
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-angle-right text-accent mr-2"></i>
+                  Native speaker models
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-angle-right text-accent mr-2"></i>
+                  Interactive feedback
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Content Sourcing -->
+      <section id="content-sourcing" class="px-8 py-12">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="serif text-4xl font-bold text-gradient mb-12 text-center">Content Sourcing and Adaptation</h2>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="feature-card">
+              <h3 class="serif text-xl font-semibold mb-4">
+                <i class="fas fa-book text-primary mr-2"></i>
+                Phrasebook Content
+              </h3>
+              <p class="text-gray-700 mb-4">
+                Content is carefully curated from multiple reputable sources and adapted specifically for Bengali speakers.
+              </p>
+
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <i class="fas fa-check-circle text-primary mr-2 mt-1"></i>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">Adapted Resources</h4>
+                    <p class="text-sm text-gray-600">&#34;Learn Kannada through Bengali&#34; materials tailored for mobile learning</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <i class="fas fa-check-circle text-primary mr-2 mt-1"></i>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">Curated Platforms</h4>
+                    <p class="text-sm text-gray-600">Content from general Kannada learning platforms
+                      <a href="https://preply.com/en/blog/basic-words-in-kannada-70-phrases/" class="citation" target="_blank">[17]</a>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <i class="fas fa-check-circle text-primary mr-2 mt-1"></i>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">Professional Translation</h4>
+                    <p class="text-sm text-gray-600">Kannada-to-Bengali translation with native speaker review</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <h3 class="serif text-xl font-semibold mb-4">
+                <i class="fas fa-newspaper text-secondary mr-2"></i>
+                Reading Material
+              </h3>
+              <p class="text-gray-700 mb-4">
+                Authentic reading materials provide real-world context and contemporary language usage.
+              </p>
+
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <i class="fas fa-newspaper text-secondary mr-2 mt-1"></i>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">News Headlines</h4>
+                    <p class="text-sm text-gray-600">Simplified headlines from Kannada media
+                      <a href="https://www.prajavani.net/" class="citation" target="_blank">[26]</a>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <i class="fas fa-list text-secondary mr-2 mt-1"></i>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">Word Lists</h4>
+                    <p class="text-sm text-gray-600">Basic vocabulary from dedicated learning blogs
+                      <a href="https://www.yashaswikannadavaani.com/post/read-the-words-level-1" class="citation" target="_blank">[31]</a>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <i class="fas fa-comments text-secondary mr-2 mt-1"></i>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">Sample Dialogues</h4>
+                    <p class="text-sm text-gray-600">Practical conversations from online courses</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 bg-white rounded-lg p-8 border border-gray-200">
+            <h3 class="serif text-xl font-semibold mb-4 text-center">Quality Assurance Process</h3>
+            <div class="grid md:grid-cols-4 gap-4 text-center">
+              <div>
+                <i class="fas fa-search text-2xl text-primary mb-2"></i>
+                <h4 class="font-semibold">Source Review</h4>
+                <p class="text-sm text-gray-600">Validate content accuracy</p>
+              </div>
+              <div>
+                <i class="fas fa-language text-2xl text-secondary mb-2"></i>
+                <h4 class="font-semibold">Translation</h4>
+                <p class="text-sm text-gray-600">Professional translation</p>
+              </div>
+              <div>
+                <i class="fas fa-users text-2xl text-accent mb-2"></i>
+                <h4 class="font-semibold">Native Review</h4>
+                <p class="text-sm text-gray-600">Cultural appropriateness</p>
+              </div>
+              <div>
+                <i class="fas fa-sync text-2xl text-primary mb-2"></i>
+                <h4 class="font-semibold">Updates</h4>
+                <p class="text-sm text-gray-600">Regular content refresh</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="px-8 py-12 bg-gray-900 text-white">
+        <div class="max-w-4xl mx-auto text-center">
+          <h3 class="serif text-2xl font-semibold mb-4">Kannada Kali: Building Bridges, One Word at a Time</h3>
+          <p class="text-gray-300 mb-6">
+            Empowering the Bengali community in Karnataka through accessible, culturally sensitive language learning.
+          </p>
+          <div class="flex justify-center space-x-8 text-sm">
+            <div>
+              <span class="text-primary font-semibold">49</span> Kannada Letters
+            </div>
+            <div>
+              <span class="text-primary font-semibold">70+</span> Essential Phrases
+            </div>
+            <div>
+              <span class="text-primary font-semibold">2</span> Learning Modules
+            </div>
+            <div>
+              <span class="text-primary font-semibold">∞</span> Cultural Connections
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+        // Initialize Mermaid with custom theme and configuration
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#fefcfb',
+                primaryTextColor: '#2d3748',
+                primaryBorderColor: '#2c5530',
+                lineColor: '#8b5a2b',
+                secondaryColor: '#f7f3f0',
+                tertiaryColor: '#ffffff',
+                background: '#fefcfb',
+                mainBkg: '#fefcfb',
+                secondaryBkg: '#f7f3f0',
+                tertiaryBkg: '#ffffff',
+                primaryTextColor: '#2d3748',
+                secondaryTextColor: '#2d3748',
+                tertiaryTextColor: '#2d3748',
+                primaryBorderColor: '#2c5530',
+                secondaryBorderColor: '#8b5a2b',
+                tertiaryBorderColor: '#d4a574',
+                clusterBkg: '#f7f3f0',
+                clusterBorder: '#8b5a2b',
+                defaultLinkColor: '#8b5a2b',
+                titleColor: '#2d3748',
+                edgeLabelBackground: '#ffffff',
+                nodeTextColor: '#2d3748'
+            },
+            flowchart: {
+                useMaxWidth: false,
+                htmlLabels: true,
+                curve: 'basis',
+                padding: 20
+            },
+            fontFamily: 'Inter, sans-serif',
+            fontSize: 14
+        });
+
+        // Initialize Mermaid Controls for zoom and pan
+        function initializeMermaidControls() {
+            const containers = document.querySelectorAll('.mermaid-container');
+
+            containers.forEach(container => {
+            const mermaidElement = container.querySelector('.mermaid');
+            let scale = 1;
+            let isDragging = false;
+            let startX, startY, translateX = 0, translateY = 0;
+
+            // 触摸相关状态
+            let isTouch = false;
+            let touchStartTime = 0;
+            let initialDistance = 0;
+            let initialScale = 1;
+            let isPinching = false;
+
+            // Zoom controls
+            const zoomInBtn = container.querySelector('.zoom-in');
+            const zoomOutBtn = container.querySelector('.zoom-out');
+            const resetBtn = container.querySelector('.reset-zoom');
+            const fullscreenBtn = container.querySelector('.fullscreen');
+
+            function updateTransform() {
+                mermaidElement.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+
+                if (scale > 1) {
+                container.classList.add('zoomed');
+                } else {
+                container.classList.remove('zoomed');
+                }
+
+                mermaidElement.style.cursor = isDragging ? 'grabbing' : 'grab';
+            }
+
+            if (zoomInBtn) {
+                zoomInBtn.addEventListener('click', () => {
+                scale = Math.min(scale * 1.25, 4);
+                updateTransform();
+                });
+            }
+
+            if (zoomOutBtn) {
+                zoomOutBtn.addEventListener('click', () => {
+                scale = Math.max(scale / 1.25, 0.3);
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+                updateTransform();
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                scale = 1;
+                translateX = 0;
+                translateY = 0;
+                updateTransform();
+                });
+            }
+
+            if (fullscreenBtn) {
+                fullscreenBtn.addEventListener('click', () => {
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                } else if (container.msRequestFullscreen) {
+                    container.msRequestFullscreen();
+                }
+                });
+            }
+
+            // Mouse Events
+            mermaidElement.addEventListener('mousedown', (e) => {
+                if (isTouch) return; // 如果是触摸设备，忽略鼠标事件
+
+                isDragging = true;
+                startX = e.clientX - translateX;
+                startY = e.clientY - translateY;
+                mermaidElement.style.cursor = 'grabbing';
+                updateTransform();
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging && !isTouch) {
+                translateX = e.clientX - startX;
+                translateY = e.clientY - startY;
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            // 获取两点之间的距离
+            function getTouchDistance(touch1, touch2) {
+                return Math.hypot(
+                touch2.clientX - touch1.clientX,
+                touch2.clientY - touch1.clientY
+                );
+            }
+
+            // Touch Events - 触摸事件处理
+            mermaidElement.addEventListener('touchstart', (e) => {
+                isTouch = true;
+                touchStartTime = Date.now();
+
+                if (e.touches.length === 1) {
+                // 单指拖动
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+
+                } else if (e.touches.length === 2) {
+                // 双指缩放
+                isPinching = true;
+                isDragging = false;
+
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                initialDistance = getTouchDistance(touch1, touch2);
+                initialScale = scale;
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1 && isDragging && !isPinching) {
+                // 单指拖动
+                const touch = e.touches[0];
+                translateX = touch.clientX - startX;
+                translateY = touch.clientY - startY;
+                updateTransform();
+
+                } else if (e.touches.length === 2 && isPinching) {
+                // 双指缩放
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                const currentDistance = getTouchDistance(touch1, touch2);
+
+                if (initialDistance > 0) {
+                    const newScale = Math.min(Math.max(
+                    initialScale * (currentDistance / initialDistance),
+                    0.3
+                    ), 4);
+                    scale = newScale;
+                    updateTransform();
+                }
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchend', (e) => {
+                // 重置状态
+                if (e.touches.length === 0) {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                // 延迟重置isTouch，避免鼠标事件立即触发
+                setTimeout(() => {
+                    isTouch = false;
+                }, 100);
+                } else if (e.touches.length === 1 && isPinching) {
+                // 从双指变为单指，切换为拖动模式
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+                }
+
+                updateTransform();
+            });
+
+            mermaidElement.addEventListener('touchcancel', (e) => {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                setTimeout(() => {
+                isTouch = false;
+                }, 100);
+
+                updateTransform();
+            });
+
+            // Enhanced wheel zoom with better center point handling
+            container.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const rect = container.getBoundingClientRect();
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const delta = e.deltaY > 0 ? 0.9 : 1.1;
+                const newScale = Math.min(Math.max(scale * delta, 0.3), 4);
+
+                // Adjust translation to zoom towards center
+                if (newScale !== scale) {
+                const scaleDiff = newScale / scale;
+                translateX = translateX * scaleDiff;
+                translateY = translateY * scaleDiff;
+                scale = newScale;
+
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+
+                updateTransform();
+                }
+            });
+
+            // Initialize display
+            updateTransform();
+            });
+        }
+
+        // Call the function to initialize mermaid controls
+        initializeMermaidControls();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const toggleButton = document.createElement('button');
+        toggleButton.innerHTML = '<i class="fas fa-bars"></i>';
+        toggleButton.className = 'fixed top-4 left-4 z-50 bg-primary text-white p-3 rounded-lg shadow-lg lg:hidden';
+        toggleButton.setAttribute('aria-label', 'Toggle navigation');
+
+        const toc = document.querySelector('.toc-fixed');
+        
+        toggleButton.addEventListener('click', function() {
+            toc.classList.toggle('open');
+            
+            // Add/remove event listener for clicks outside
+            if (toc.classList.contains('open')) {
+                document.addEventListener('click', closeTocOnClickOutside);
+            } else {
+                document.removeEventListener('click', closeTocOnClickOutside);
+            }
+        });
+
+        function closeTocOnClickOutside(event) {
+            // Check if the click is outside the TOC and not on the toggle button
+            if (!toc.contains(event.target) && event.target !== toggleButton) {
+                toc.classList.remove('open');
+                document.removeEventListener('click', closeTocOnClickOutside);
+            }
+        }
+
+        // Close TOC when clicking on links inside
+        document.querySelectorAll('.toc-fixed a').forEach(link => {
+            link.addEventListener('click', () => {
+                toc.classList.remove('open');
+            });
+        });
+
+        document.body.appendChild(toggleButton);
+
+        // Highlight active section in TOC
+        const sections = document.querySelectorAll('section[id]');
+        const tocLinks = document.querySelectorAll('.toc-fixed a[href^="#"]');
+
+        function highlightActiveSection() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            tocLinks.forEach(link => {
+                link.classList.remove('text-primary', 'font-semibold');
+                link.classList.add('text-gray-600');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.remove('text-gray-600');
+                    link.classList.add('text-primary', 'font-semibold');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightActiveSection);
+        highlightActiveSection(); // Initial call
+    </script>
+  
+
+</body></html>
